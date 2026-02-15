@@ -1,0 +1,15 @@
+name: Update Community Data
+on:
+  schedule:
+    - cron: '0 0 * * *' # Runs daily at midnight
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Update Script
+        run: node scripts/update-embeddings.js
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
